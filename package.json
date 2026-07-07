@@ -1,0 +1,17 @@
+{
+  "name": "app-notas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma moderna de notas inspirada no Apple Notes",
+  "scripts": {
+    "dev:frontend": "cd frontend && npx vite --host",
+    "dev:backend": "cd backend && npx tsx src/index.ts",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "cd frontend && npx vite build --minify false",
+    "build:backend": "cd backend && npx tsc",
+    "install:all": "cd frontend && npm install && cd ../backend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

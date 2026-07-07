@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.neutral.200') transparent;
+  }
+
+  .dark * {
+    scrollbar-color: theme('colors.neutral.800') transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: theme('colors.neutral.200');
+    border-radius: 3px;
+  }
+
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: theme('colors.neutral.800');
+  }
+}
+
+@layer components {
+  .focus-mode {
+    @apply bg-neutral-50 dark:bg-neutral-900;
+  }
+
+  .focus-mode .prose {
+    @apply mx-auto;
+  }
+
+  .ProseMirror {
+    @apply outline-none min-h-[50vh];
+  }
+
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-neutral-300 dark:text-neutral-700 pointer-events-none float-left h-0;
+    content: attr(data-placeholder);
+  }
+
+  .ProseMirror h1 { @apply text-3xl font-bold mt-8 mb-4; }
+  .ProseMirror h2 { @apply text-2xl font-bold mt-6 mb-3; }
+  .ProseMirror h3 { @apply text-xl font-semibold mt-5 mb-2; }
+  .ProseMirror h4 { @apply text-lg font-semibold mt-4 mb-2; }
+  .ProseMirror h5 { @apply text-base font-medium mt-3 mb-1; }
+  .ProseMirror h6 { @apply text-sm font-medium mt-3 mb-1; }
+
+  .ProseMirror p { @apply my-2 leading-relaxed; }
+
+  .ProseMirror blockquote {
+    @apply border-l-4 border-neutral-300 dark:border-neutral-700 pl-4 italic text-neutral-600 dark:text-neutral-400 my-4;
+  }
+
+  .ProseMirror pre {
+    @apply bg-neutral-100 dark:bg-neutral-900 rounded-xl p-4 my-4 overflow-x-auto text-sm font-mono border border-neutral-200 dark:border-neutral-800;
+  }
+
+  .ProseMirror code {
+    @apply bg-neutral-100 dark:bg-neutral-900 px-1.5 py-0.5 rounded text-sm font-mono text-pink-500;
+  }
+
+  .ProseMirror pre code {
+    @apply bg-transparent p-0 text-neutral-800 dark:text-neutral-200;
+  }
+
+  .ProseMirror ul { @apply list-disc pl-6 my-3 space-y-1; }
+  .ProseMirror ol { @apply list-decimal pl-6 my-3 space-y-1; }
+  .ProseMirror li { @apply leading-relaxed; }
+
+  .ProseMirror ul[data-type="taskList"] {
+    @apply list-none pl-0 space-y-2;
+  }
+
+  .ProseMirror ul[data-type="taskList"] li {
+    @apply flex items-start gap-2;
+  }
+
+  .ProseMirror ul[data-type="taskList"] li > label {
+    @apply flex-shrink-0 mt-0.5;
+  }
+
+  .ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+    @apply w-4 h-4 rounded border-neutral-300 dark:border-neutral-700 text-neutral-900
+      focus:ring-neutral-500 cursor-pointer;
+  }
+
+  .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div > p {
+    @apply line-through text-neutral-400;
+  }
+
+  .ProseMirror table {
+    @apply w-full border-collapse my-4;
+  }
+
+  .ProseMirror table th {
+    @apply border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-3 py-2 text-left font-semibold text-sm;
+  }
+
+  .ProseMirror table td {
+    @apply border border-neutral-200 dark:border-neutral-800 px-3 py-2 text-sm;
+  }
+
+  .ProseMirror table .selectedCell {
+    @apply bg-neutral-100 dark:bg-neutral-800;
+  }
+
+  .ProseMirror hr {
+    @apply my-6 border-neutral-200 dark:border-neutral-800;
+  }
+
+  .ProseMirror img {
+    @apply max-w-full h-auto rounded-lg my-4 mx-auto;
+  }
+
+  .ProseMirror a {
+    @apply text-blue-500 underline hover:text-blue-600 cursor-pointer;
+  }
+
+  .ProseMirror mark {
+    @apply bg-yellow-200 dark:bg-yellow-800 px-1 rounded;
+  }
+
+  .ProseMirror .tableWrapper {
+    @apply overflow-x-auto;
+  }
+
+  /* Spellcheck decorations */
+  .spellcheck-error {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #ef4444;
+    text-underline-offset: 2px;
+    cursor: help;
+  }
+
+  .spellcheck-grammar {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #3b82f6;
+    text-underline-offset: 2px;
+    cursor: help;
+  }
+
+  .spellcheck-style {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #22c55e;
+    text-underline-offset: 2px;
+    cursor: help;
+  }
+
+  /* Spellcheck context menu */
+  .spellcheck-context-menu {
+    @apply fixed z-50 bg-white dark:bg-neutral-900 rounded-xl shadow-xl border border-neutral-200 dark:border-neutral-800 py-1.5 min-w-[200px];
+  }
+
+  .spellcheck-context-menu-item {
+    @apply w-full px-4 py-2 text-left text-sm text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors;
+  }
+
+  .spellcheck-context-menu-item.danger {
+    @apply text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10;
+  }
+
+  .spellcheck-context-menu-separator {
+    @apply h-px bg-neutral-100 dark:bg-neutral-800 my-1;
+  }
+
+  /* Quality score colors */
+  .quality-excellent { @apply text-green-500; }
+  .quality-good { @apply text-blue-500; }
+  .quality-regular { @apply text-yellow-500; }
+  .quality-poor { @apply text-red-500; }
+
+  /* Writing assistant panel */
+  .suggestion-item {
+    @apply p-3 rounded-lg border border-neutral-100 dark:border-neutral-800 mb-2 transition-all;
+  }
+
+  .suggestion-item:hover {
+    @apply border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900;
+  }
+
+  .suggestion-item .suggestion-type {
+    @apply text-[10px] font-medium uppercase tracking-wider;
+  }
+
+  .suggestion-item .suggestion-type.error { @apply text-red-500; }
+  .suggestion-item .suggestion-type.warning { @apply text-yellow-500; }
+  .suggestion-item .suggestion-type.info { @apply text-blue-500; }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
