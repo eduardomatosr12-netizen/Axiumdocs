@@ -1,9 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { useEditor } from '@tiptap/react';
 import { useSpellcheckStore } from '../store/spellcheckStore';
 import { checkText, addToPersonalDictionary } from '../services/spellcheck/spellcheckService';
-import { getLastSpellcheckResult } from '../components/Editor/SpellcheckPlugin';
-import { useDebounce } from './useDebounce';
 
 export function useSpellcheck(editor: ReturnType<typeof useEditor>) {
   const setResult = useSpellcheckStore((s) => s.setResult);

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import { EditorToolbar } from './EditorToolbar';
 import { getExtensions } from './EditorExtensions';
@@ -11,9 +11,7 @@ import { motion } from 'framer-motion';
 export function RichEditor() {
   const selectedDoc = useDocumentStore((s) => s.getSelectedDocument());
   const updateDocument = useDocumentStore((s) => s.updateDocument);
-  const addVersion = useDocumentStore((s) => s.addVersion);
   const settings = useUIStore((s) => s.settings);
-  const editorRef = useRef<HTMLDivElement>(null);
 
   const editor = useEditor({
     extensions: getExtensions(),
@@ -55,11 +53,7 @@ export function RichEditor() {
   useEffect(() => {
     if (!editor) return;
     const dom = editor.view.dom;
-
-    const base = ['prose', 'prose-neutral', 'dark:prose-invert', 'max-w-none', 'focus:outline-none', 'min-h-[60vh]', 'px-8', 'py-6'];
     const focus = ['mx-auto', 'max-w-3xl'];
-
-    base.forEach((c) => dom.classList.add(c));
 
     if (settings.focusMode) {
       focus.forEach((c) => dom.classList.add(c));
@@ -106,9 +100,7 @@ export function RichEditor() {
             className="w-full px-8 pt-8 pb-2 text-3xl font-bold bg-transparent border-none outline-none
               text-neutral-900 dark:text-neutral-100 placeholder-neutral-300 dark:placeholder-neutral-700"
           />
-          <div ref={editorRef}>
-            <EditorContent editor={editor} />
-          </div>
+          <EditorContent editor={editor} />
         </div>
       </div>
     </motion.div>

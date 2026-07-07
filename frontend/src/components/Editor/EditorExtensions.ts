@@ -1,6 +1,4 @@
 import StarterKit from '@tiptap/starter-kit';
-import Underline from '@tiptap/extension-underline';
-import Link from '@tiptap/extension-link';
 import Image from '@tiptap/extension-image';
 import { Table } from '@tiptap/extension-table';
 import { TableRow } from '@tiptap/extension-table-row';
@@ -20,13 +18,12 @@ import { SpellcheckExtension } from './SpellcheckExtension';
 export function getExtensions() {
   return [
     StarterKit.configure({
-      history: { depth: 100 },
+      undoRedo: { depth: 100 },
       heading: { levels: [1, 2, 3, 4, 5, 6] },
-    }),
-    Underline,
-    Link.configure({
-      openOnClick: true,
-      HTMLAttributes: { class: 'text-blue-500 underline hover:text-blue-600 cursor-pointer' },
+      link: {
+        openOnClick: true,
+        HTMLAttributes: { class: 'text-blue-500 underline hover:text-blue-600 cursor-pointer' },
+      },
     }),
     Image.configure({
       inline: false,
