@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import { EditorToolbar } from './EditorToolbar';
 import { getExtensions } from './EditorExtensions';
@@ -13,15 +13,13 @@ export function RichEditor() {
   const updateDocument = useDocumentStore((s) => s.updateDocument);
   const addVersion = useDocumentStore((s) => s.addVersion);
   const settings = useUIStore((s) => s.settings);
+  const editorRef = useRef<HTMLDivElement>(null);
 
   const editor = useEditor({
     extensions: getExtensions(),
     content: selectedDoc?.content || '<p></p>',
     editorProps: {
-      attributes: {
-        class: `prose prose-neutral dark:prose-invert max-w-none focus:outline-none min-h-[60vh] px-8 py-6
-          ${settings.focusMode ? 'mx-auto max-w-3xl' : ''}`,
-      },
+      attributes: {},
     },
     onUpdate: ({ editor: ed }) => {
       if (selectedDoc) {
@@ -55,10 +53,18 @@ export function RichEditor() {
   }, [settings.fontFamily, editor]);
 
   useEffect(() => {
-    if (editor && settings.focusMode) {
-      editor.view.dom.classList.add('mx-auto', 'max-w-3xl');
-    } else if (editor) {
-      editor.view.dom.classList.remove('mx-auto', 'max-w-3xl');
+    if (!editor) return;
+    const dom = editor.view.dom;
+
+    const base = ['prose', 'prose-neutral', 'dark:prose-invert', 'max-w-none', 'focus:outline-none', 'min-h-[60vh]', 'px-8', 'py-6'];
+    const focus = ['mx-auto', 'max-w-3xl'];
+
+    base.forEach((c) => dom.classList.add(c));
+
+    if (settings.focusMode) {
+      focus.forEach((c) => dom.classList.add(c));
+    } else {
+      focus.forEach((c) => dom.classList.remove(c));
     }
   }, [settings.focusMode, editor]);
 
@@ -100,7 +106,9 @@ export function RichEditor() {
             className="w-full px-8 pt-8 pb-2 text-3xl font-bold bg-transparent border-none outline-none
               text-neutral-900 dark:text-neutral-100 placeholder-neutral-300 dark:placeholder-neutral-700"
           />
-          <EditorContent editor={editor} />
+          <div ref={editorRef}>
+            <EditorContent editor={editor} />
+          </div>
         </div>
       </div>
     </motion.div>

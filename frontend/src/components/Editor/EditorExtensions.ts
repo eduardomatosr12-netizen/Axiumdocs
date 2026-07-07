@@ -14,8 +14,6 @@ import TextAlign from '@tiptap/extension-text-align';
 import { TextStyle } from '@tiptap/extension-text-style';
 import Color from '@tiptap/extension-color';
 import CharacterCount from '@tiptap/extension-character-count';
-import HorizontalRule from '@tiptap/extension-horizontal-rule';
-import Dropcursor from '@tiptap/extension-dropcursor';
 import { FileHandler } from '@tiptap/extension-file-handler';
 import { SpellcheckExtension } from './SpellcheckExtension';
 
@@ -47,8 +45,6 @@ export function getExtensions() {
     TextStyle,
     Color,
     CharacterCount,
-    HorizontalRule,
-    Dropcursor,
     SpellcheckExtension,
     FileHandler.configure({
       allowedMimeTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml'],
